@@ -31,22 +31,22 @@ const useUserLocation = () => {
 
   useEffect(() => {
     if (navigator.geolocation) {
-      navigator.permissions
-        .query({ name: "geolocation" })
-        .then(function (result) {
-          if (result.state === "granted") {
-            navigator.geolocation.getCurrentPosition(success);
-          } else if (result.state === "prompt") {
+      if (navigator.permissions?.query) {
+        navigator.permissions
+          .query({ name: "geolocation" })
+          .then(function (result) {
+            if (result.state === "granted") {
+              navigator.geolocation.getCurrentPosition(success, errors, options);
+            } else if (result.state === "prompt") {
+              navigator.geolocation.getCurrentPosition(success, errors, options);
+            }
+          })
+          .catch(() => {
             navigator.geolocation.getCurrentPosition(success, errors, options);
-          } else if (result.state === "denied") {
-            //If denied then you have to show instructions to enable location
-          }
-          result.onchange = function () {
-            console.log(result.state);
-          };
-        });
-    } else {
-      alert("Sorry Not available!");
+          });
+      } else {
+        navigator.geolocation.getCurrentPosition(success, errors, options);
+      }
     }
   }, []);
 

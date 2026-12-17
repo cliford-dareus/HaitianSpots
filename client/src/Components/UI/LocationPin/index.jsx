@@ -7,7 +7,7 @@ const index = ({ data, showPopup, handlePopup, setShowPopup, setRoute }) => {
  
   return (
     <>
-      {data.location?.map((location) => (
+      {data?.location?.map((location) => (
         <React.Fragment key={location._id}>
           <Marker
             latitude={location.latitude}

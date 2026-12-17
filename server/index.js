@@ -1,4 +1,5 @@
 require("dotenv").config();
+const path = require("path");
 const express = require("express");
 const morgan = require("morgan");
 const cors = require("cors");
@@ -19,23 +20,35 @@ const app = express();
 app.use(express.json());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: true,
     credentials: true,
   })
 );
 
 app.use(morgan("tiny"));
-app.use(cookieParser("cookieParser"));
-app.use(helmet());
-
-app.get("/", (req, res) => {
-  res.json({ msg: "Welcome to the server side..." });
-});
+app.use(cookieParser(process.env.JWT_SECRET || "cookieParser"));
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+    crossOriginEmbedderPolicy: false,
+    xFrameOptions: false,
+  })
+);
 
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/user", userRouter);
 app.use("/api/v1/location", locationRouter);
 app.use("/api/v1/comment", commentRouter);
+
+const clientDistPath = path.join(__dirname, "../client/dist");
+app.use(express.static(clientDistPath));
+
+app.get("*", (req, res, next) => {
+  if (req.path.startsWith("/api")) {
+    return next();
+  }
+  res.sendFile(path.join(clientDistPath, "index.html"));
+});
 
 app.use(NotFound);
 app.use(errorHandlerMiddleware);
@@ -43,14 +56,10 @@ app.use(errorHandlerMiddleware);
 const PORT = process.env.PORT || 3000;
 
 const start = async () => {
-  try {
-    await connectDB(process.env.MONGO_URI);
-    app.listen(PORT, () => {
-      console.log(`Server is listening on port ${PORT}`);
-    });
-  } catch (error) {
-    console.log(error);
-  }
+  await connectDB(process.env.MONGO_URI);
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server is listening on port ${PORT}`);
+  });
 };
 
 start();

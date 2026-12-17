@@ -1,0 +1,22 @@
+{
+  "name": "haitianspots",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "build:frontend": "npm run build --workspace=client",
+    "build": "npm run build:frontend",
+    "dev": "npm run build:frontend && node server/index.js",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "lucide-react": "^1.90.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0"
+  }
+}

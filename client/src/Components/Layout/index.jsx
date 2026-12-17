@@ -1,26 +1,41 @@
-import React from "react";
-import { Outlet } from "react-router-dom";
-import { LayoutContainer, MainContent } from "./layout.styles";
-import SideBar from "../UI/SideBar";
+import React, { useState } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Header from "../UI/Header";
+import Footer from "../UI/Footer";
+import LocationModal from "../LocationModal";
 
-const index = () => {
+const Layout = () => {
+  const { pathname } = useLocation();
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [headerCityCommand, setHeaderCityCommand] = useState(null);
+  const [selectedCity, setSelectedCity] = useState("");
+
+  const isExplorerHome = pathname === "/";
+
   return (
-    <LayoutContainer>
-      <SideBar />
-      <MainContent>
-        <Header />
-        <div
-          style={{
-            height: '100vh',
-            overflow: "scroll",
+    <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#111315]">
+      <Header
+        onOpenAddModal={() => setIsAddModalOpen(true)}
+        selectedCity={selectedCity}
+        onCitySearch={(city) =>
+          setHeaderCityCommand({ city, ts: Date.now() })
+        }
+      />
+      <main className="flex-1 w-full flex flex-col">
+        <Outlet
+          context={{
+            openAddModal: () => setIsAddModalOpen(true),
+            headerCityCommand,
+            onSelectedCityChange: setSelectedCity,
           }}
-        >
-          <Outlet />
-        </div>
-      </MainContent>
-    </LayoutContainer>
+        />
+      </main>
+      {!isExplorerHome && <Footer />}
+      {isAddModalOpen && (
+        <LocationModal setOpenModal={setIsAddModalOpen} />
+      )}
+    </div>
   );
 };
 
-export default index;
+export default Layout;

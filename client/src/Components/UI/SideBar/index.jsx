@@ -29,7 +29,7 @@ import useGetActiveUrl from "../../../Utils/hooks/useGetActiveUrl";
 const index = () => {
   const location = useGetActiveUrl();
   const token = useSelector((state) => state.User.user);
-  let [activeTab, setActiveTab] = useState(location[0].to);
+  let [activeTab, setActiveTab] = useState(location?.[0]?.to || "/");
   const [logoutUser] = useLogoutUserMutation();
   const dispatch = useDispatch();
 

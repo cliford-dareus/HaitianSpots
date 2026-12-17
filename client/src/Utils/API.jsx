@@ -1,7 +1,4 @@
-export const API_URL =
-  window.location.hostname === "localhost"
-    ? "http://localhost:3000"
-    : "https://travel-log-api.now.sh";
+export const API_URL = "";
 const token = import.meta.env.VITE_APP_MAPBOX_TOKEN;
 
 export const getAllLocations = async () => {

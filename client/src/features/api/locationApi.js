@@ -3,7 +3,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 export const locationApi = createApi({
   reducerPath: "locationApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "http://localhost:3000/api/v1",
+    baseUrl: "/api/v1",
     credentials: "include",
   }),
   tagTypes: ["Location"],
@@ -25,7 +25,14 @@ export const locationApi = createApi({
       invalidatesTags: ["Location"],
     }),
     getLocation: builder.query({
-      query: (name) => `/location/filter?name=${name}`,
+      query: ({ name = "", category = "", sort = "" } = {}) => {
+        const params = new URLSearchParams();
+        if (name) params.set("name", name);
+        if (category) params.set("category", category);
+        if (sort) params.set("sort", sort);
+        return `/location/filter?${params.toString()}`;
+      },
+      providesTags: ["Location"],
     }),
     favoriteLocation: builder.mutation({
       query: (id) => ({

@@ -24,12 +24,12 @@ const index = ({ data }) => {
       <LandingHighlightSliderContainer>
         <Slider {...sliderConfig}>
 
-          {data?.location.slice(0, 6).map(location => (
-            <LandingHighlightSlide> 
+          {data?.location?.slice(0, 6).map((location) => (
+            <LandingHighlightSlide key={location._id}> 
               <h3>{location.name}</h3>
               <img src={location.image} alt="" />
             </LandingHighlightSlide>
-          )) }
+          ))}
         
         </Slider>
       </LandingHighlightSliderContainer>
