@@ -1,4 +1,4 @@
-export const API_URL = "";
+export const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:3000";
 const token = import.meta.env.VITE_APP_MAPBOX_TOKEN;
 
 export const getAllLocations = async () => {
